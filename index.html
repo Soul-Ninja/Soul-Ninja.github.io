@@ -194,7 +194,7 @@ section{padding:clamp(80px,12vw,150px) 0}
 
 /* case file report: the card grows into the sheet, a scan passes, redactions peel away */
 html.lock{overflow:hidden}
-.file{position:fixed;inset:0;z-index:76;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.file{position:fixed;inset:0;z-index:76;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
 .file[hidden]{display:none}
 .f-back{position:absolute;inset:0;background:rgba(5,5,5,.8);-webkit-backdrop-filter:blur(6px) grayscale(.7);backdrop-filter:blur(6px) grayscale(.7);opacity:0;transition:opacity .5s var(--out)}
 .file.on .f-back{opacity:1}
