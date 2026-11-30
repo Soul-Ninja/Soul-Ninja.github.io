@@ -165,26 +165,97 @@ section{padding:clamp(80px,12vw,150px) 0}
 .meter{height:1px;background:var(--line);margin:28px clamp(20px,5vw,72px) 0;display:none}
 .pinned .meter{display:block}
 .meter i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px var(--accent)}
-.card{position:relative;flex:0 0 min(84vw,440px);scroll-snap-align:center;display:flex;flex-direction:column;min-height:min(60vh,470px);padding:28px;border:1px solid var(--line);background:rgba(14,14,14,.82);overflow:hidden;transition:border-color .4s,background .4s,transform .6s var(--out);--fg:var(--text);--sub:var(--muted);--hi:var(--accent);--ln:var(--line);color:var(--fg)}
+.card{position:relative;flex:0 0 min(84vw,420px);scroll-snap-align:center;display:flex;flex-direction:column;min-height:min(56vh,440px);padding:28px;border:1px solid var(--line);background:rgba(14,14,14,.82);overflow:hidden;transition:border-color .4s,background .4s,transform .6s var(--out);--fg:var(--text);--sub:var(--muted);--hi:var(--accent);--ln:var(--line);--bar:rgba(236,235,230,.1);color:var(--fg)}
 .card .no{position:absolute;right:14px;top:-18px;font:900 9rem/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--ln);pointer-events:none}
 .card::before{content:"";position:absolute;right:0;bottom:0;width:62%;height:58%;background:radial-gradient(circle,var(--hi) 1.3px,transparent 1.8px) 0 0/8px 8px;opacity:.4;-webkit-mask-image:linear-gradient(315deg,#000,transparent 58%);mask-image:linear-gradient(315deg,#000,transparent 58%);pointer-events:none}
 .card>*{position:relative}.card>.no{position:absolute}
 .card::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(transparent,rgba(255,255,255,.16));transform:translateY(-100%);pointer-events:none}
-.card:hover,.card:focus-within{--fg:#050505;--sub:#1d0003;--hi:#050505;--ln:rgba(5,5,5,.5);background:var(--accent);border-color:var(--text);transform:translateY(-8px)}
+.card:hover,.card:focus-within{--fg:#050505;--sub:#1d0003;--hi:#050505;--ln:rgba(5,5,5,.5);--bar:#050505;background:var(--accent);border-color:var(--text);transform:translateY(-8px)}
 .card .red{color:var(--hi)}
 .card:hover::after{animation:sweep 1.1s var(--out)}
 @keyframes sweep{to{transform:translateY(260%)}}
 .card h3{font-weight:700;font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.1;letter-spacing:.06em;margin:26px 0 12px;color:var(--fg)}
 .card p{margin:0 0 12px;color:var(--sub);font-size:.98rem;max-width:36ch}
-.card .fact{color:var(--fg);font-weight:500}
+.card .hook{font-size:1.05rem;line-height:1.5;max-width:30ch}
+.card .fact{color:var(--fg);font:500 1.08rem/1.45 var(--sans);max-width:30ch;margin-top:auto}
 .card .fact::before{content:">> ";color:var(--hi);font-family:var(--mono)}
+/* redaction teaser: the rest of the file is in the report */
+.redact{display:grid;gap:8px;margin:10px 0 28px}
+.redact i{display:block;height:9px;width:var(--w);background:var(--bar);transition:width .7s var(--out),background .4s}
+.card:hover .redact i{width:calc(var(--w) * .82)}
+.open{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;padding:16px 0 2px;border:0;border-top:1px solid var(--ln);background:none;color:var(--hi);font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left;cursor:pointer}
+.card>.open{position:static}
+.open::before{content:"";position:absolute;inset:0;z-index:2}
+.open small{margin-left:auto;color:var(--sub);font-size:11px}
+.open svg{flex:none;width:18px;height:18px;transition:transform .5s var(--out)}
+.card:hover .open svg{transform:translate(3px,-3px)}
+.open:focus-visible{outline:none}
+.card:has(.open:focus-visible){outline:2px solid var(--text);outline-offset:4px}
+
+/* case file report: the card grows into the sheet, a scan passes, redactions peel away */
+html.lock{overflow:hidden}
+.file{position:fixed;inset:0;z-index:76;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.file[hidden]{display:none}
+.f-back{position:absolute;inset:0;background:rgba(5,5,5,.8);-webkit-backdrop-filter:blur(6px) grayscale(.7);backdrop-filter:blur(6px) grayscale(.7);opacity:0;transition:opacity .5s var(--out)}
+.file.on .f-back{opacity:1}
+.f-sheet{position:relative;width:min(1180px,100%);height:min(860px,100%);display:flex;flex-direction:column;background:#0c0b0b;border:1px solid var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.9);transition:clip-path .8s var(--out)}
+.f-sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:var(--accent);box-shadow:0 0 16px 2px var(--accent);opacity:0;pointer-events:none}
+.go .f-sheet::after{animation:fscan 1.1s var(--out) .2s}
+@keyframes fscan{0%{top:0;opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.f-top{display:flex;align-items:center;gap:12px 24px;padding:10px 12px 10px 24px;border-bottom:1px solid var(--line);color:var(--muted)}
+.f-top b{color:var(--text);font-weight:500}
+.f-top .red{margin-right:auto}
+.f-x,.f-nav button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.f-x:hover,.f-x:focus-visible,.f-nav button:hover,.f-nav button:focus-visible{background:var(--accent);border-color:var(--accent);color:#050505}
+.f-x kbd{font:inherit;color:var(--muted);margin-left:8px}
+.f-x:hover kbd,.f-x:focus-visible kbd{color:#1d0003}
+.f-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:300px minmax(0,1fr);scrollbar-color:var(--accent) transparent;scrollbar-width:thin}
+.f-meta{position:relative;overflow:hidden;background:var(--accent);color:#050505;padding:28px 24px 32px}
+.f-meta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(5,5,5,.55) 1.3px,transparent 1.8px) 0 0/8px 8px;-webkit-mask-image:linear-gradient(200deg,transparent 45%,#000);mask-image:linear-gradient(200deg,transparent 45%,#000);pointer-events:none}
+.f-meta>*{position:relative}
+.f-meta .bign{display:block;font:900 clamp(5rem,9vw,8rem)/.85 var(--serif);color:transparent;-webkit-text-stroke:1px #050505;margin:0 0 18px}
+.f-meta dl{margin:0;display:grid;gap:16px}
+.f-meta dt{font-size:11px;color:#3d0006}.f-meta dd{margin:2px 0 0;font-size:13px;letter-spacing:.06em}
+.f-meta .chips li{border-color:rgba(5,5,5,.45);color:#050505;padding:4px 9px}
+.f-meta .chips li:hover{border-color:#050505;color:#050505}
+.f-links{display:grid;gap:4px;margin-top:6px}
+.f-links a{display:flex;justify-content:space-between;align-items:center;min-height:40px;border-bottom:1px solid rgba(5,5,5,.4);text-decoration:none;transition:padding .4s var(--out)}
+.f-links a:hover,.f-links a:focus-visible{padding-left:8px;border-color:#050505}
+.f-links svg{width:14px;height:14px}
+.f-meta :focus-visible{outline-color:#050505}
+.f-main{position:relative;padding:clamp(28px,4.5vw,60px) clamp(24px,5vw,64px) 56px}
+.f-stamp{position:absolute;right:clamp(20px,4vw,48px);top:clamp(24px,4vw,44px);border:2px solid var(--accent);color:var(--accent);padding:6px 14px;letter-spacing:.3em;rotate:-7deg;opacity:0}
+.go .f-stamp{animation:thump .45s cubic-bezier(.3,1.6,.5,1) .75s forwards}
+@keyframes thump{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+.f-main h3{font-weight:700;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.05;letter-spacing:.05em;margin:30px 0 22px;padding-right:150px}
+.f-sum{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;max-width:60ch;margin:0 0 28px}
+.f-ev{border:1px solid var(--accent);background:rgba(245,34,45,.07);padding:16px 18px;max-width:60ch;margin:0}
+.f-ev .red{color:#ff5a62}
+.f-ev strong{display:block;font:700 1.2rem/1.35 var(--sans);margin-top:4px}
+.f-sub{color:var(--muted);margin:44px 0 6px}
+.f-notes{list-style:none;margin:0;padding:0;counter-reset:n;max-width:68ch}
+.f-notes li{counter-increment:n;display:grid;grid-template-columns:46px 1fr;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.f-notes li::before{content:counter(n,decimal-leading-zero);font:500 12px/1.9 var(--mono);color:var(--accent)}
+.f-notes b{color:var(--text);font-weight:500}
+.f-nav{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
+.f-nav button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48%}
+/* redaction tape: covers each block, then peels off right to left in sequence */
+.rd{position:relative}
+.rd::after{content:"";position:absolute;inset:-3px -6px;background:var(--text);box-shadow:inset -3px 0 var(--accent);transform-origin:left;pointer-events:none;transform:scaleX(1)}
+.file:not(.go) .rd::after{transition:none}
+.go .rd::after{transform:scaleX(0);transition:transform .65s var(--out) calc(var(--d,0)*75ms + .5s)}
+@media (max-width:760px){
+  .file{padding:0}
+  .f-sheet{height:100%;border:0}
+  .f-body{grid-template-columns:1fr}
+  .f-meta{order:2}
+  .f-main h3{padding-right:0;margin-top:56px}
+  .f-top .red{display:none}.f-top b+span{margin-right:auto}
+  .f-x kbd{display:none}
+}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 20px}
 .chips li{border:1px solid var(--line);padding:5px 10px;color:var(--muted);transition:border-color .25s,color .25s}
 .chips li:hover{border-color:var(--accent);color:var(--text)}
-.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px}
-.links a{padding:6px 0;color:var(--hi)}
-.card .chips li{border-color:var(--ln);color:var(--sub)}
-.card :focus-visible{outline-color:var(--fg)}
 
 /* subject dossier */
 .dossier{display:grid;grid-template-columns:290px minmax(0,1fr) 270px;gap:24px;align-items:start}
@@ -319,64 +390,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <span class="no" aria-hidden="true">01</span>
           <p class="mono red">Finding #01 // Security</p>
           <h3>APIGuard</h3>
-          <p>Two-identity differential API authorization scanner proving cross-tenant access and BOLA/BOPLA/BFLA vulnerabilities against OWASP API Top 10. Shipped as a CLI and GitHub Action.</p>
-          <p class="fact">100% recall on indirect BOLA where baseline scored 0%. Zero LLM calls.</p>
-          <ul class="chips mono"><li>Python</li><li>FastAPI</li><li>PyPI</li><li>GitHub Actions</li><li>SARIF</li><li>OWASP</li></ul>
-          <div class="links mono"><a href="https://soul-ninja.github.io/APIGuard/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://pypi.org/project/apiguard-cli/" target="_blank" rel="noopener noreferrer">PyPI</a><a href="https://github.com/Soul-Ninja/APIGuard" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">Logs in as two users and proves whether one can reach the other&rsquo;s data.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:78%"></i><i style="--w:92%"></i><i style="--w:54%"></i></div>
+          <p class="fact">100% recall on indirect BOLA where the baseline scored 0%.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">02</span>
           <p class="mono red">Finding #02 // Applied AI</p>
           <h3>DEBUNK.IT</h3>
-          <p>AI-assisted misinformation detection platform for headlines, URLs, and articles. Live web evidence via RAG and transparent verdicts with structured reasoning receipts.</p>
-          <p class="fact">Cohere command-r + trained ML model (93% accuracy on WELFake) + local NLP engine.</p>
-          <ul class="chips mono"><li>Python 3.12</li><li>Flask</li><li>Cohere</li><li>RAG</li><li>NLP</li><li>scikit-learn</li></ul>
-          <div class="links mono"><a href="https://debunk-it.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/Soul-Ninja/Debunkit" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">Check before you share: evidence-backed verdicts on headlines, URLs and articles.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:88%"></i><i style="--w:64%"></i><i style="--w:80%"></i></div>
+          <p class="fact">93% accuracy on WELFake. Shows its reasoning, not just a score.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">03</span>
           <p class="mono red">Finding #03 // Privacy</p>
           <h3>Ledgio</h3>
-          <p>Private, zero-framework offline-first personal finance ledger and installable PWA. Budgeting, loan/debt tracker, WebAuthn biometric vault, and optional encrypted cloud sync.</p>
-          <p class="fact">465 automated runtime gates. Zero ads, zero trackers, zero paywalls.</p>
-          <ul class="chips mono"><li>Vanilla JS</li><li>PWA</li><li>WebAuthn</li><li>Supabase</li><li>Service Worker</li></ul>
-          <div class="links mono"><a href="https://ledgio.pages.dev/" target="_blank" rel="noopener noreferrer">Live app</a><a href="https://github.com/Soul-Ninja/Ledgio" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">A private, offline-first ledger that shows where every rupee goes.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:70%"></i><i style="--w:94%"></i><i style="--w:48%"></i></div>
+          <p class="fact">465 runtime gates. Zero ads, zero trackers, zero paywalls.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">04</span>
           <p class="mono red">Finding #04 // GovTech</p>
           <h3>AICTE FDR Shield</h3>
-          <p>Automated Security Deposit &amp; FDR monitoring platform for AICTE (SIH 2026, Team FLUXDCE). Multimodal Vision AI document extraction with an immutable human-in-the-loop audit queue.</p>
-          <p class="fact">Tri-channel alerts (Email, SMS, WhatsApp) &amp; Bhashini 7-language support.</p>
-          <ul class="chips mono"><li>TypeScript</li><li>React</li><li>Vision AI</li><li>Node.js</li><li>Tailwind</li><li>Vite</li></ul>
-          <div class="links mono"><a href="https://fdr-shield.onrender.com" target="_blank" rel="noopener noreferrer">Live portal</a><a href="https://youtu.be/_q_NSYcsIc8" target="_blank" rel="noopener noreferrer">Demo video</a><a href="https://github.com/Soul-Ninja/fdr-shield" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">Watches AICTE security-deposit receipts so none mature unnoticed.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:90%"></i><i style="--w:58%"></i><i style="--w:76%"></i></div>
+          <p class="fact">Tri-channel alerts and 7-language Bhashini support.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">05</span>
           <p class="mono red">Finding #05 // Systems</p>
           <h3>MASH</h3>
-          <p>Micro-Architecture Shell: an educational Unix shell and process laboratory built on raw kernel syscalls (fork, execvp, pipe, dup2). Multi-stage pipelines, job control, and process metrics.</p>
-          <p class="fact">Zero shell libraries. Built-in Linux /proc monitor &amp; benchmark against Bash.</p>
-          <ul class="chips mono"><li>Python 3.10+</li><li>Unix Syscalls</li><li>OS Internals</li><li>Linux /proc</li><li>Signals</li></ul>
-          <div class="links mono"><a href="https://github.com/Soul-Ninja/mash-os-project" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">A Unix shell built from raw kernel syscalls, no subprocess wrappers.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:62%"></i><i style="--w:86%"></i><i style="--w:72%"></i></div>
+          <p class="fact">Zero shell libraries. Benchmarked against Bash.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">06</span>
           <p class="mono red">Finding #06 // Full Stack</p>
           <h3>Nextwatch</h3>
-          <p>Event-driven anime anticipation and live broadcast radar. Integrates TMDB and MyAnimeList APIs with local-time schedules, seasonal horizon views, and client-side follow tracking.</p>
-          <p class="fact">Automated E2E browser verification with Playwright. Zero 3rd-party tracking.</p>
-          <ul class="chips mono"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Playwright</li><li>Tailwind</li><li>TMDB API</li></ul>
-          <div class="links mono"><a href="https://github.com/Soul-Ninja/nextwatch" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">An anime release radar that runs on your local clock.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:84%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div>
+          <p class="fact">Playwright end-to-end verification. Zero third-party tracking.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>4 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">07</span>
           <p class="mono red">Finding #07 // ZK &amp; DeFi</p>
           <h3>Nexus-ZKVM</h3>
-          <p>Simulate-only Arbitrum One DeFi research system pairing local-fork Aave V3/Uniswap V3 arbitrage with RISC Zero zero-knowledge proofs of deterministic risk-policy compliance.</p>
-          <p class="fact">RISC Zero ZK-STARK proof over Merkle batch commitments. Foundry fork tests.</p>
-          <ul class="chips mono"><li>Rust</li><li>RISC Zero</li><li>Solidity</li><li>Foundry</li><li>Arbitrum</li><li>ZK-STARKs</li></ul>
-          <div class="links mono"><a href="https://github.com/Soul-Ninja/nexus-zkvm" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p class="hook">Arbitrage research that proves it followed its own risk rules.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:74%"></i><i style="--w:90%"></i><i style="--w:60%"></i></div>
+          <p class="fact">RISC Zero ZK-STARK proofs over Merkle batch commitments.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
       </div>
       <div class="meter" aria-hidden="true"><i id="bar"></i></div>
@@ -468,6 +539,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
   </section>
 </main>
+
+<div id="file" class="file" role="dialog" aria-modal="true" aria-labelledby="f-title" hidden>
+  <div class="f-back" data-close></div>
+  <article class="f-sheet">
+    <header class="f-top mono">
+      <span>Case file AJ-26 / <b id="f-no">01</b></span><span id="f-cat" class="red"></span>
+      <button type="button" class="f-x" data-close>Close file<kbd>Esc</kbd></button>
+    </header>
+    <div class="f-body">
+      <aside class="f-meta mono">
+        <span class="bign" id="f-big" aria-hidden="true">01</span>
+        <dl>
+          <div><dt>Status</dt><dd id="f-status"></dd></div>
+          <div><dt>Filed under</dt><dd id="f-class"></dd></div>
+          <div><dt>Toolchain</dt><dd><ul class="chips" id="f-stack"></ul></dd></div>
+          <div><dt>Access points</dt><dd class="f-links" id="f-links"></dd></div>
+        </dl>
+      </aside>
+      <div class="f-main">
+        <span class="f-stamp mono" aria-hidden="true">Declassified</span>
+        <h3 id="f-title" class="rd"></h3>
+        <p class="f-sum rd" id="f-sum" style="--d:1"></p>
+        <div class="f-ev rd" style="--d:2"><span class="mono red">Primary evidence</span><strong id="f-ev"></strong></div>
+        <p class="mono f-sub">// Field notes</p>
+        <ol class="f-notes" id="f-notes"></ol>
+      </div>
+    </div>
+    <footer class="f-nav mono"><button type="button" id="f-prev"></button><button type="button" id="f-next"></button></footer>
+  </article>
+</div>
 
 <footer><div class="wrap mono"><span>Aman Joshi // 2026</span><span>No trackers on this page</span></div></footer>
 
@@ -603,6 +704,152 @@ addEventListener('scroll', onScroll, {passive: true});
 addEventListener('resize', () => { fit(); setupPin(); });
 setupPin();
 document.fonts && document.fonts.ready.then(setupPin);
+
+// ---- case files: the clicked card grows into a full report ----
+const FILES = [
+  {cat: 'Security', status: 'Shipped // PyPI + GitHub Action', cls: 'API authorization // OWASP API Top 10',
+   sum: 'Two-identity differential API authorization scanner. It logs in as two users, replays each one’s requests as the other, and proves cross-tenant access instead of guessing at it. Runs from a laptop or on every pull request, with SARIF output for code scanning.',
+   ev: '100% recall on indirect BOLA where the baseline scored 0%. Zero LLM calls.',
+   notes: [['BOLA / IDOR (API1)', 'one user reaching another user’s private object.'],
+           ['BOPLA (API3)', 'mass assignment storing injected properties, and responses leaking hidden fields.'],
+           ['BFLA (API5)', 'a normal user executing an administrative function.'],
+           ['Broken auth (API2)', 'endpoints that accept missing, garbage or tampered tokens, including alg:none JWTs.'],
+           ['Passive misconfiguration (API8/9)', 'CORS wildcards, stack traces and version disclosure, caught with zero extra requests.']],
+   stack: ['Python', 'FastAPI', 'PyPI', 'GitHub Actions', 'SARIF', 'OWASP'],
+   links: [['Live demo', 'https://soul-ninja.github.io/APIGuard/'], ['PyPI', 'https://pypi.org/project/apiguard-cli/'], ['Source', 'https://github.com/Soul-Ninja/APIGuard']]},
+  {cat: 'Applied AI', status: 'Live // MIT licence', cls: 'Misinformation detection',
+   sum: 'AI-assisted misinformation detection for headlines, article URLs and full text. Every verdict comes with a stamp, a confidence meter, written reasoning and source receipts, so the reader sees why, not just a score.',
+   ev: 'Cohere command-r + trained ML model (93% accuracy on WELFake) + local NLP engine.',
+   notes: [['Hybrid pipeline', 'LLM reasoning, a TF-IDF + logistic regression model and a local NLP engine, so there is always an assessment, even offline.'],
+           ['Live web evidence', 'multi-query search with fact-check source detection feeds every verdict through RAG.'],
+           ['URL scraper', 'pulls the article body and uses it as primary evidence.'],
+           ['History and telemetry', 'a searchable ledger of past scans with verdict, confidence and engine-mode breakdowns.'],
+           ['Security first', 'CSRF protection, SSRF blocking, XSS sanitisation, rate limiting and hashed passwords. 48 tests passing.']],
+   stack: ['Python 3.12', 'Flask', 'Cohere', 'RAG', 'NLP', 'scikit-learn'],
+   links: [['Live demo', 'https://debunk-it.vercel.app'], ['Source', 'https://github.com/Soul-Ninja/Debunkit']]},
+  {cat: 'Privacy', status: 'Live // v1.12.8 // MIT', cls: 'Personal finance // PWA',
+   sum: 'A private, zero-framework, offline-first personal finance ledger and installable PWA. Budgets, savings goals, a loan and debt tracker, a WebAuthn biometric vault and optional encrypted cloud sync. Free forever, no paywalls.',
+   ev: '465 automated runtime gates. Zero ads, zero trackers, zero paywalls.',
+   notes: [['Local-first', 'every change is written to the device immediately and queued for sync, so it opens instantly and works offline.'],
+           ['Ordered sync engine', 'replays the queue to Supabase in order and retries with backoff when the network drops.'],
+           ['Nothing silently lost', 'writes the server permanently rejects are quarantined, not dropped.'],
+           ['Isolated cloud data', 'each account’s rows are walled off with Postgres Row Level Security.'],
+           ['Biometric vault', 'WebAuthn unlock on supported devices.']],
+   stack: ['Vanilla JS', 'PWA', 'WebAuthn', 'Supabase', 'Service Worker'],
+   links: [['Live app', 'https://ledgio.pages.dev/'], ['Source', 'https://github.com/Soul-Ninja/Ledgio']]},
+  {cat: 'GovTech', status: 'SIH 2026 // PS 26265 // Team FLUXDCE', cls: 'Regulatory automation',
+   sum: 'Automated security deposit and Fixed Deposit Receipt monitoring for AICTE. Institutions upload receipts, Vision AI reads them, officers verify flagged fields, and the platform chases renewals before anything matures unnoticed.',
+   ev: 'Tri-channel alerts (Email, SMS, WhatsApp) and Bhashini 7-language support.',
+   notes: [['Vision AI extraction', 'reads certificate number, bank, principal, dates and the joint-ownership clause from PDFs or images.'],
+           ['Field-by-field reconciliation', 'compares extracted values with self-entered data and flags mismatches with confidence scores.'],
+           ['Human in the loop', 'officers approve, reject or ask for clarification in a side-by-side review drawer.'],
+           ['Immutable audit trail', 'every administrative decision is appended with a timestamp.'],
+           ['Escalation engine', 'a nightly job raises alerts at 30, 15 and 7 days before maturity.']],
+   stack: ['TypeScript', 'React', 'Vision AI', 'Node.js', 'Tailwind', 'Vite'],
+   links: [['Live portal', 'https://fdr-shield.onrender.com'], ['Demo video', 'https://youtu.be/_q_NSYcsIc8'], ['Source', 'https://github.com/Soul-Ninja/fdr-shield']]},
+  {cat: 'Systems', status: 'Educational // Linux', cls: 'OS internals // process lab',
+   sum: 'Micro-Architecture Shell: an educational Unix shell and process laboratory built on raw kernel syscalls instead of high-level wrappers. Multi-stage pipelines, job control and process metrics, with a built-in /proc monitor.',
+   ev: 'Zero shell libraries. Built-in Linux /proc monitor and a benchmark against Bash.',
+   notes: [['fork()', 'the shell clones itself so commands run in a child without risking the parent.'],
+           ['execvp()', 'the child replaces its own memory with the command’s binary.'],
+           ['wait()', 'the parent reaps every child, so no zombie processes are left behind.'],
+           ['dup2()', 'reroutes stdout file descriptors for redirection and pipelines.'],
+           ['Signals', 'SIGINT kills a runaway child while the shell itself survives.']],
+   stack: ['Python 3.10+', 'Unix syscalls', 'OS internals', 'Linux /proc', 'Signals'],
+   links: [['Source', 'https://github.com/Soul-Ninja/mash-os-project']]},
+  {cat: 'Full Stack', status: 'Source available', cls: 'Event-driven web app',
+   sum: 'Event-driven anime anticipation and live broadcast radar. It merges TMDB and MyAnimeList data into local-time schedules and seasonal horizon views, and keeps your follows on your own device.',
+   ev: 'Automated end-to-end browser verification with Playwright. Zero third-party tracking.',
+   notes: [['Two data sources', 'TMDB and MyAnimeList APIs merged into one schedule.'],
+           ['Local time', 'broadcast slots converted to the viewer’s own clock.'],
+           ['Seasonal horizon', 'views of what is airing now and what is coming next.'],
+           ['Client-side follows', 'tracking stays in the browser, with no account and no trackers.']],
+   stack: ['TypeScript', 'Next.js', 'React', 'Playwright', 'Tailwind', 'TMDB API'],
+   links: [['Source', 'https://github.com/Soul-Ninja/nextwatch']]},
+  {cat: 'ZK & DeFi', status: 'Research // simulate-only', cls: 'Zero-knowledge proofs // DeFi',
+   sum: 'A simulate-only Arbitrum One DeFi research system. It runs Aave V3 and Uniswap V3 arbitrage on a local fork and pairs each run with a RISC Zero zero-knowledge proof that the deterministic risk policy was followed.',
+   ev: 'RISC Zero ZK-STARK proofs over Merkle batch commitments. Foundry fork tests.',
+   notes: [['Simulate-only', 'every trade runs against a local fork of Arbitrum One, never with live funds.'],
+           ['Arbitrage paths', 'Aave V3 flash liquidity paired with Uniswap V3 routes.'],
+           ['Provable policy', 'the risk rules execute inside the RISC Zero zkVM, so compliance is proven, not claimed.'],
+           ['Batch commitments', 'results are committed as Merkle batches that the proof covers.'],
+           ['Fork tests', 'contracts verified with Foundry against forked chain state.']],
+   stack: ['Rust', 'RISC Zero', 'Solidity', 'Foundry', 'Arbitrum', 'ZK-STARKs'],
+   links: [['Source', 'https://github.com/Soul-Ninja/nexus-zkvm']]},
+];
+const file = $('#file'), sheet = $('.f-sheet'), fbody = $('.f-body'), cards = $$('.card');
+const outside = [$('main'), $('.index'), $('body > footer'), $('.skip')];
+const names = cards.map(c => c.querySelector('h3').textContent);
+const ARW = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>';
+let at = -1, shutT;
+const el = (tag, html, attrs = {}) => Object.assign(document.createElement(tag), {innerHTML: html}, attrs);
+function fill(i) {
+  const d = FILES[i], n = pad(i + 1, 2), L = FILES.length;
+  $('#f-no').textContent = n; $('#f-big').textContent = n;
+  $('#f-cat').textContent = 'Finding #' + n + ' // ' + d.cat;
+  $('#f-title').textContent = names[i];
+  $('#f-status').textContent = d.status; $('#f-class').textContent = d.cls;
+  $('#f-sum').textContent = d.sum; $('#f-ev').textContent = d.ev;
+  $('#f-notes').replaceChildren(...d.notes.map(([t, s], k) => {
+    const li = el('li', '<div></div>', {className: 'rd'}); li.style.setProperty('--d', k + 3);
+    li.firstChild.append(el('b', ''), ' ' + s); li.querySelector('b').textContent = t + ':'; return li;
+  }));
+  $('#f-stack').replaceChildren(...d.stack.map(s => el('li', '', {textContent: s})));
+  $('#f-links').replaceChildren(...d.links.map(([t, u]) => el('a', `<span></span>${ARW}`, {href: u, target: '_blank', rel: 'noopener noreferrer'})));
+  $$('#f-links span').forEach((s, k) => s.textContent = d.links[k][0]);
+  const pv = (i - 1 + L) % L, nx = (i + 1) % L;
+  $('#f-prev').textContent = '← ' + pad(pv + 1, 2) + ' ' + names[pv];
+  $('#f-next').textContent = pad(nx + 1, 2) + ' ' + names[nx] + ' →';
+  fbody.scrollTop = 0;
+}
+function replay() { file.classList.remove('go'); void sheet.offsetWidth; file.classList.add('go'); }
+// clip the sheet to a card's on-screen box; collapse to a line if that card is off screen
+function clipTo(card) {
+  const c = card.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+  if (c.right < 0 || c.left > innerWidth) return 'inset(50% 0 50% 0)';
+  return `inset(${c.top - s.top}px ${s.right - c.right}px ${s.bottom - c.bottom}px ${c.left - s.left}px)`;
+}
+function openFile(i) {
+  clearTimeout(shutT);
+  at = i; fill(i);
+  file.hidden = false;
+  R.classList.add('lock');
+  outside.forEach(n => n && (n.inert = true));
+  if (!calm) {
+    sheet.style.transition = 'none';
+    sheet.style.clipPath = clipTo(cards[i]);
+    void sheet.offsetWidth;
+    sheet.style.transition = '';
+  }
+  requestAnimationFrame(() => { file.classList.add('on'); sheet.style.clipPath = 'inset(0)'; replay(); });
+  $('.f-x').focus({preventScroll: true});
+}
+function closeFile() {
+  if (at < 0) return;
+  const card = cards[at]; at = -1;
+  file.classList.remove('on', 'go');
+  outside.forEach(n => n && (n.inert = false));
+  R.classList.remove('lock');
+  const done = () => { file.hidden = true; sheet.style.clipPath = ''; sheet.style.transition = ''; };
+  if (calm) done();
+  else {
+    sheet.style.transition = 'clip-path .5s cubic-bezier(.7,0,.2,1)';
+    sheet.style.clipPath = clipTo(card);
+    shutT = setTimeout(done, 520);
+  }
+  card.querySelector('.open').focus({preventScroll: true});
+}
+function step(k) { at = (at + k + FILES.length) % FILES.length; fill(at); replay(); }
+cards.forEach((c, i) => c.querySelector('.open').addEventListener('click', () => openFile(i)));
+$$('[data-close]').forEach(b => b.addEventListener('click', closeFile));
+$('#f-prev').addEventListener('click', () => step(-1));
+$('#f-next').addEventListener('click', () => step(1));
+addEventListener('keydown', e => {
+  if (at < 0) return;
+  if (e.key === 'Escape') closeFile();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
 
 // ---- headings decode from noise as they arrive ----
 const GLYPHS = 'ABCDEFGHIKLMNOPRSTUVXYZ#/_01';
