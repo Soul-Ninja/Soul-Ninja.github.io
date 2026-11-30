@@ -181,8 +181,8 @@ section{padding:clamp(80px,12vw,150px) 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 20px}
 .chips li{border:1px solid var(--line);padding:5px 10px;color:var(--muted);transition:border-color .25s,color .25s}
 .chips li:hover{border-color:var(--accent);color:var(--text)}
-.links{margin-top:auto;display:flex;gap:22px}
-.links a{padding:10px 0;color:var(--hi)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px}
+.links a{padding:6px 0;color:var(--hi)}
 .card .chips li{border-color:var(--ln);color:var(--sub)}
 .card :focus-visible{outline-color:var(--fg)}
 
@@ -319,45 +319,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <span class="no" aria-hidden="true">01</span>
           <p class="mono red">Finding #01 // Security</p>
           <h3>APIGuard</h3>
-          <p>Graph-guided API authorization and BOLA detection engine, aligned to OWASP API Security #1. Deterministic scanner with zero LLM calls, shipped as a CLI and a GitHub Action.</p>
-          <p class="fact">100% recall on indirect BOLA where the baseline scored 0%.</p>
-          <ul class="chips mono"><li>Python</li><li>FastAPI</li><li>React 19</li><li>TypeScript</li><li>SARIF</li></ul>
-          <div class="links mono"><a href="https://soul-ninja.github.io/APIGuard/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/Soul-Ninja/APIGuard" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <p>Two-identity differential API authorization scanner proving cross-tenant access and BOLA/BOPLA/BFLA vulnerabilities against OWASP API Top 10. Shipped as a CLI and GitHub Action.</p>
+          <p class="fact">100% recall on indirect BOLA where baseline scored 0%. Zero LLM calls.</p>
+          <ul class="chips mono"><li>Python</li><li>FastAPI</li><li>PyPI</li><li>GitHub Actions</li><li>SARIF</li><li>OWASP</li></ul>
+          <div class="links mono"><a href="https://soul-ninja.github.io/APIGuard/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://pypi.org/project/apiguard-cli/" target="_blank" rel="noopener noreferrer">PyPI</a><a href="https://github.com/Soul-Ninja/APIGuard" target="_blank" rel="noopener noreferrer">Source</a></div>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">02</span>
           <p class="mono red">Finding #02 // Applied AI</p>
-          <h3>Debunk.it</h3>
-          <p>AI-assisted misinformation detection for headlines, URLs and articles. Live web evidence and transparent verdicts with reasoning and source receipts.</p>
-          <p class="fact">Hybrid pipeline: LLM reasoning, a trained ML model and an offline NLP engine.</p>
-          <ul class="chips mono"><li>Python</li><li>Flask</li><li>NLP</li><li>RAG</li><li>scikit-learn</li></ul>
-          <div class="links mono"><a href="https://debunkit-production.up.railway.app" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/Soul-Ninja/Debunkit" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <h3>DEBUNK.IT</h3>
+          <p>AI-assisted misinformation detection platform for headlines, URLs, and articles. Live web evidence via RAG and transparent verdicts with structured reasoning receipts.</p>
+          <p class="fact">Cohere command-r + trained ML model (93% accuracy on WELFake) + local NLP engine.</p>
+          <ul class="chips mono"><li>Python 3.12</li><li>Flask</li><li>Cohere</li><li>RAG</li><li>NLP</li><li>scikit-learn</li></ul>
+          <div class="links mono"><a href="https://debunk-it.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/Soul-Ninja/Debunkit" target="_blank" rel="noopener noreferrer">Source</a></div>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">03</span>
           <p class="mono red">Finding #03 // Privacy</p>
           <h3>Ledgio</h3>
-          <p>Private, offline-first personal finance ledger and installable PWA. Budgeting, loan tracker, biometric vault and optional cloud sync.</p>
-          <p class="fact">No ads, no trackers, no paywalls.</p>
-          <ul class="chips mono"><li>Vanilla JS</li><li>PWA</li><li>WebAuthn</li><li>Supabase</li></ul>
+          <p>Private, zero-framework offline-first personal finance ledger and installable PWA. Budgeting, loan/debt tracker, WebAuthn biometric vault, and optional encrypted cloud sync.</p>
+          <p class="fact">465 automated runtime gates. Zero ads, zero trackers, zero paywalls.</p>
+          <ul class="chips mono"><li>Vanilla JS</li><li>PWA</li><li>WebAuthn</li><li>Supabase</li><li>Service Worker</li></ul>
           <div class="links mono"><a href="https://ledgio.pages.dev/" target="_blank" rel="noopener noreferrer">Live app</a><a href="https://github.com/Soul-Ninja/Ledgio" target="_blank" rel="noopener noreferrer">Source</a></div>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">04</span>
           <p class="mono red">Finding #04 // GovTech</p>
-          <h3>FDR Shield</h3>
-          <p>Automated FDR monitoring platform for AICTE, built as a team entry for Smart India Hackathon 2026. Vision AI document verification with a human-in-the-loop queue.</p>
-          <p class="fact">Escalations over email, SMS and WhatsApp, in 7 Indian languages.</p>
-          <ul class="chips mono"><li>TypeScript</li><li>Vision AI</li><li>Node.js</li></ul>
-          <div class="links mono"><a href="https://github.com/Soul-Ninja/fdr-shield" target="_blank" rel="noopener noreferrer">Source</a></div>
+          <h3>AICTE FDR Shield</h3>
+          <p>Automated Security Deposit &amp; FDR monitoring platform for AICTE (SIH 2026, Team FLUXDCE). Multimodal Vision AI document extraction with an immutable human-in-the-loop audit queue.</p>
+          <p class="fact">Tri-channel alerts (Email, SMS, WhatsApp) &amp; Bhashini 7-language support.</p>
+          <ul class="chips mono"><li>TypeScript</li><li>React</li><li>Vision AI</li><li>Node.js</li><li>Tailwind</li><li>Vite</li></ul>
+          <div class="links mono"><a href="https://fdr-shield.onrender.com" target="_blank" rel="noopener noreferrer">Live portal</a><a href="https://youtu.be/_q_NSYcsIc8" target="_blank" rel="noopener noreferrer">Demo video</a><a href="https://github.com/Soul-Ninja/fdr-shield" target="_blank" rel="noopener noreferrer">Source</a></div>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">05</span>
           <p class="mono red">Finding #05 // Systems</p>
-          <h3>mash</h3>
-          <p>A POSIX-style shell built on raw kernel syscalls: process creation, I/O redirection, signal handling and zombie prevention.</p>
-          <p class="fact">fork, execvp, dup2 and wait, with no shell library underneath.</p>
-          <ul class="chips mono"><li>Python</li><li>OS internals</li><li>Syscalls</li></ul>
+          <h3>MASH</h3>
+          <p>Micro-Architecture Shell: an educational Unix shell and process laboratory built on raw kernel syscalls (fork, execvp, pipe, dup2). Multi-stage pipelines, job control, and process metrics.</p>
+          <p class="fact">Zero shell libraries. Built-in Linux /proc monitor &amp; benchmark against Bash.</p>
+          <ul class="chips mono"><li>Python 3.10+</li><li>Unix Syscalls</li><li>OS Internals</li><li>Linux /proc</li><li>Signals</li></ul>
           <div class="links mono"><a href="https://github.com/Soul-Ninja/mash-os-project" target="_blank" rel="noopener noreferrer">Source</a></div>
         </article>
       </div>
