@@ -1,4 +1,5 @@
 .claude/
+.agents/
 graphify-out/
 raw/graphify-out/
 .DS_Store
