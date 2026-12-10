@@ -382,7 +382,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="pin-in">
       <div class="wrap"><div class="head">
         <h2 class="rv" data-decode>Findings</h2>
-        <p class="mono muted">Evidence archive // file <span id="fileno" class="red">01</span> of 07</p>
+        <p class="mono muted">Evidence archive // file <span id="fileno" class="red">01</span> of 08</p>
       </div></div>
       <div class="rail" tabindex="0" role="region" aria-label="Projects">
         <article class="card">
@@ -433,11 +433,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <article class="card">
           <span class="no" aria-hidden="true">06</span>
           <p class="mono red">Finding #06 // Full Stack</p>
-          <h3>Nextwatch</h3>
+          <h3>Nextsaga</h3>
           <p class="hook">An anime release radar that runs on your local clock.</p>
           <div class="redact" aria-hidden="true"><i style="--w:84%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div>
           <p class="fact">Playwright end-to-end verification. Zero third-party tracking.</p>
-          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>4 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
         <article class="card">
           <span class="no" aria-hidden="true">07</span>
@@ -446,6 +446,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <p class="hook">Arbitrage research that proves it followed its own risk rules.</p>
           <div class="redact" aria-hidden="true"><i style="--w:74%"></i><i style="--w:90%"></i><i style="--w:60%"></i></div>
           <p class="fact">RISC Zero ZK-STARK proofs over Merkle batch commitments.</p>
+          <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
+        </article>
+        <article class="card">
+          <span class="no" aria-hidden="true">08</span>
+          <p class="mono red">Finding #08 // Product</p>
+          <h3>Sagebook</h3>
+          <p class="hook">A mobile-first cookbook PWA with smart serving scaling and hands-free cooking mode.</p>
+          <div class="redact" aria-hidden="true"><i style="--w:82%"></i><i style="--w:66%"></i><i style="--w:88%"></i></div>
+          <p class="fact">Modular block recipes, taste sliders and zero-cost Cloudflare + Firebase stack.</p>
           <button class="open" type="button" aria-haspopup="dialog">Open case file <small>5 notes</small><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></button>
         </article>
       </div>
@@ -489,7 +498,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <div class="pane inv rv wipe" style="--i:2">
           <p class="mono muted" style="margin:0;text-align:right">Equipment_inventory</p>
           <p class="mono grp">Languages</p><ul class="chips mono"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Rust</li><li>Solidity</li><li>Java</li><li>C</li></ul>
-          <p class="mono grp">Backend</p><ul class="chips mono"><li>FastAPI</li><li>Flask</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li></ul>
+          <p class="mono grp">Backend</p><ul class="chips mono"><li>FastAPI</li><li>Flask</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li></ul>
           <p class="mono grp">AI / ML</p><ul class="chips mono"><li>NLP</li><li>RAG</li><li>LLM pipelines</li><li>NumPy</li><li>Pandas</li></ul>
           <p class="mono grp">Security &amp; ZK</p><ul class="chips mono"><li>OWASP API Top 10</li><li>BOLA testing</li><li>RISC Zero</li><li>WebAuthn</li><li>JWT / RBAC</li></ul>
           <p class="mono grp">Systems and tooling</p><ul class="chips mono"><li>OS internals</li><li>Foundry</li><li>Docker</li><li>Playwright</li><li>GitHub Actions</li></ul>
@@ -598,7 +607,7 @@ function ready() {
 if (calm) { booted = true; boot.remove(); R.classList.add('ready'); }
 else {
   const cv = $('#wave'), c = cv.getContext('2d'), log = $('#bootlog');
-  const lines = ['Init_seq_26', 'Resolving_host', 'Mapping_auth_graph', 'Tracing_ownership_edges', 'BOLA_check: clean', 'Loading_07_findings', 'Handshake_complete'];
+  const lines = ['Init_seq_26', 'Resolving_host', 'Mapping_auth_graph', 'Tracing_ownership_edges', 'BOLA_check: clean', 'Loading_08_findings', 'Handshake_complete'];
   const T = 2600, t0 = performance.now();
   let pts = [], last = 0, shown = 0;
   cv.width = innerWidth; cv.height = innerHeight;
@@ -756,15 +765,16 @@ const FILES = [
            ['Signals', 'SIGINT kills a runaway child while the shell itself survives.']],
    stack: ['Python 3.10+', 'Unix syscalls', 'OS internals', 'Linux /proc', 'Signals'],
    links: [['Source', 'https://github.com/Soul-Ninja/mash-os-project']]},
-  {cat: 'Full Stack', status: 'Source available', cls: 'Event-driven web app',
+  {cat: 'Full Stack', status: 'Live prototype // Vercel', cls: 'Event-driven web app',
    sum: 'Event-driven anime anticipation and live broadcast radar. It merges TMDB and MyAnimeList data into local-time schedules and seasonal horizon views, and keeps your follows on your own device.',
    ev: 'Automated end-to-end browser verification with Playwright. Zero third-party tracking.',
    notes: [['Two data sources', 'TMDB and MyAnimeList APIs merged into one schedule.'],
            ['Local time', 'broadcast slots converted to the viewer’s own clock.'],
            ['Seasonal horizon', 'views of what is airing now and what is coming next.'],
-           ['Client-side follows', 'tracking stays in the browser, with no account and no trackers.']],
+           ['Client-side follows', 'tracking stays in the browser, with no account and no trackers.'],
+           ['Edge rate limiting', 'Vercel Firewall rules protect search and title routes with a custom 429 response.']],
    stack: ['TypeScript', 'Next.js', 'React', 'Playwright', 'Tailwind', 'TMDB API'],
-   links: [['Source', 'https://github.com/Soul-Ninja/nextwatch']]},
+   links: [['Live radar', 'https://nextsaga.vercel.app'], ['Source', 'https://github.com/Soul-Ninja/nextsaga']]},
   {cat: 'ZK & DeFi', status: 'Research // simulate-only', cls: 'Zero-knowledge proofs // DeFi',
    sum: 'A simulate-only Arbitrum One DeFi research system. It runs Aave V3 and Uniswap V3 arbitrage on a local fork and pairs each run with a RISC Zero zero-knowledge proof that the deterministic risk policy was followed.',
    ev: 'RISC Zero ZK-STARK proofs over Merkle batch commitments. Foundry fork tests.',
@@ -775,6 +785,16 @@ const FILES = [
            ['Fork tests', 'contracts verified with Foundry against forked chain state.']],
    stack: ['Rust', 'RISC Zero', 'Solidity', 'Foundry', 'Arbitrum', 'ZK-STARKs'],
    links: [['Source', 'https://github.com/Soul-Ninja/nexus-zkvm']]},
+  {cat: 'Product', status: 'Active // MIT licence', cls: 'Modular recipes // PWA',
+   sum: 'A mobile-first Progressive Web App for modular block-based recipes, category-aware serving and taste scaling, hands-free cooking with persistent timers, URL/YouTube imports and event planning — engineered to run at ₹0 on Cloudflare Pages and Firebase.',
+   ev: 'Category-aware scaling math + Heat, Richness and Aromatic taste sliders.',
+   notes: [['Block-based recipes', 'ordered ingredient groups, step blocks with inline timers, YouTube clips and taste tips.'],
+           ['Smart scaling engine', 'linear, dampened, discrete and leavening formulas plus live Heat, Richness and Aromatic sliders.'],
+           ['Hands-free cooking', 'tap-to-check ingredients, background-safe timestamp timers, wake lock and Web Notifications.'],
+           ['URL & YouTube import', 'schema.org/Recipe JSON-LD extraction and deterministic ingredient parsing via Cloudflare Pages Functions.'],
+           ['Event & party planner', 'multi-course menus with density-aware Master Shopping Lists and revocable ≥128-bit share links.']],
+   stack: ['TypeScript', 'React', 'Vite', 'Tailwind', 'Firebase', 'Cloudflare Pages'],
+   links: [['Source', 'https://github.com/Soul-Ninja/sagebook']]},
 ];
 const file = $('#file'), sheet = $('.f-sheet'), fbody = $('.f-body'), cards = $$('.card');
 const outside = [$('main'), $('.index'), $('body > footer'), $('.skip')];
