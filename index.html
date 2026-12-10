@@ -289,12 +289,19 @@ mark{background:rgba(245,34,45,.14);color:var(--accent);border:1px solid rgba(24
 
 /* record rows */
 .rows{list-style:none;margin:0;padding:0}
-.rows li{position:relative;display:grid;grid-template-columns:170px 1fr;gap:6px 32px;padding:26px 18px;border-bottom:1px solid var(--line);transition:padding-left .5s var(--out)}
+.rows li{position:relative;border-bottom:1px solid var(--line)}
 .rows li::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,34,45,.1),transparent 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out);pointer-events:none}
-.rows li:hover{padding-left:34px}.rows li:hover::before{transform:scaleX(1)}
+.rows li:hover::before,.rows li:focus-within::before{transform:scaleX(1)}
+.row-item,.row-link{display:grid;grid-template-columns:170px 1fr auto;gap:6px 32px;align-items:center;padding:26px 18px;transition:padding-left .5s var(--out)}
+.row-link{text-decoration:none;color:inherit}
+.rows li:hover .row-item,.rows li:hover .row-link,.rows li:focus-within .row-link{padding-left:34px}
 .rows h3{font:700 1.2rem/1.3 var(--sans)}
 .rows p{margin:6px 0 0;color:var(--muted);max-width:68ch}
-@media (max-width:640px){.rows li{grid-template-columns:1fr}}
+.row-act{display:inline-flex;align-items:center;gap:8px;color:var(--accent);border:1px solid rgba(245,34,45,.4);padding:7px 14px;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.row-act svg{width:14px;height:14px;transition:transform .35s var(--out)}
+.row-link:hover .row-act,.row-link:focus-visible .row-act{background:var(--accent);color:#050505;border-color:var(--accent)}
+.row-link:hover .row-act svg,.row-link:focus-visible .row-act svg{transform:translate(3px,-3px)}
+@media (max-width:760px){.row-item,.row-link{grid-template-columns:1fr}.row-act{justify-self:start;margin-top:10px}}
 
 /* contact */
 .contact{text-align:center}
@@ -511,21 +518,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="wrap">
       <div class="head">
         <h2 class="rv" data-decode>On record</h2>
-        <p class="mono muted">Verified entries // 04</p>
+        <p class="mono muted">Verified entries // 05</p>
       </div>
       <ol class="rows">
-        <li class="rv"><span class="mono red">Feb 2026</span>
+        <li class="rv"><a class="row-link" href="https://ijacen.iraj.in/paperdetails/22153" target="_blank" rel="noopener noreferrer"><span class="mono red">Feb 2026</span>
           <div><h3>Published research: Green Cloud Computing for Sustainable Smart Factories</h3>
-          <p>IJACEN, Volume 13, Issue 8. Presented at the Researchfora International Conference, Abu Dhabi, July 2025.</p></div></li>
-        <li class="rv" style="--i:1"><span class="mono red">Jan-Apr 2026</span>
+          <p>IJACEN, Volume 13, Issue 8, pp. 60&ndash;63. Presented at the Researchfora International Conference, Abu Dhabi, July 2025.</p></div>
+          <span class="row-act mono">Read paper<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></span></a></li>
+        <li class="rv" style="--i:1"><a class="row-link" href="https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S76240111404575478" target="_blank" rel="noopener noreferrer"><span class="mono red">Jan-Apr 2026</span>
           <div><h3>NPTEL Elite + Gold, Programming in Java (IIT Kharagpur)</h3>
-          <p>Scored 100%. Topper, top 1% of 19,306 certified candidates.</p></div></li>
-        <li class="rv" style="--i:2"><span class="mono red">Aug 2026</span>
+          <p>Scored 100%. Topper, top 1% of 19,306 certified candidates.</p></div>
+          <span class="row-act mono">Verify<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></span></a></li>
+        <li class="rv" style="--i:2"><a class="row-link" href="certificates/nit-patna-ai-image-processing.pdf" target="_blank" rel="noopener noreferrer"><span class="mono red">Aug 2026</span>
           <div><h3>AI in Image Processing and Pattern Recognition</h3>
-          <p>One-week programme run jointly by NIT Patna, IIT Kanpur, MNIT Jaipur and IIT Roorkee.</p></div></li>
-        <li class="rv" style="--i:3"><span class="mono red">Jul 2025</span>
+          <p>One-week programme run jointly by NIT Patna, IIT Kanpur, MNIT Jaipur and IIT Roorkee.</p></div>
+          <span class="row-act mono">View PDF<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></span></a></li>
+        <li class="rv" style="--i:3"><div class="row-item"><span class="mono red">Jul 2025</span>
           <div><h3>Python Essentials 1, Cisco Networking Academy</h3>
-          <p>Verified by Cisco and the OpenEDG Python Institute.</p></div></li>
+          <p>Verified by Cisco and the OpenEDG Python Institute.</p></div></div></li>
+        <li class="rv" style="--i:4"><a class="row-link" href="https://www.hackerrank.com/certificates/ed060a4868a8" target="_blank" rel="noopener noreferrer"><span class="mono red">May 2025</span>
+          <div><h3>JavaScript (Intermediate), HackerRank</h3>
+          <p>Verified skill certification in intermediate JavaScript.</p></div>
+          <span class="row-act mono">Verify<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg></span></a></li>
       </ol>
     </div>
   </section>
@@ -724,7 +738,7 @@ const FILES = [
            ['Broken auth (API2)', 'endpoints that accept missing, garbage or tampered tokens, including alg:none JWTs.'],
            ['Passive misconfiguration (API8/9)', 'CORS wildcards, stack traces and version disclosure, caught with zero extra requests.']],
    stack: ['Python', 'FastAPI', 'PyPI', 'GitHub Actions', 'SARIF', 'OWASP'],
-   links: [['Live demo', 'https://soul-ninja.github.io/APIGuard/'], ['PyPI', 'https://pypi.org/project/apiguard-cli/'], ['Source', 'https://github.com/Soul-Ninja/APIGuard']]},
+   links: [['Live demo', 'https://soul-ninja.github.io/APIGuard/'], ['PyPI', 'https://pypi.org/project/apiguard-cli/'], ['Marketplace', 'https://github.com/marketplace/actions/apiguard-ci-security-scanner'], ['Source', 'https://github.com/Soul-Ninja/APIGuard']]},
   {cat: 'Applied AI', status: 'Live // MIT licence', cls: 'Misinformation detection',
    sum: 'AI-assisted misinformation detection for headlines, article URLs and full text. Every verdict comes with a stamp, a confidence meter, written reasoning and source receipts, so the reader sees why, not just a score.',
    ev: 'Cohere command-r + trained ML model (93% accuracy on WELFake) + local NLP engine.',
